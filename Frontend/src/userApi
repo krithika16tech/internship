@@ -1,0 +1,53 @@
+const API_URL = `${import.meta.env.VITE_API_URL}/api/users`;
+
+// GET ALL USERS
+export const getUsers = async () => {
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch users");
+    }
+
+    return response.json();
+};
+
+// CREATE USER
+export const createUser = async (formData) => {
+    const response = await fetch(API_URL, {
+        method: "POST",
+        body: formData
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to create user");
+    }
+
+    return response.json();
+};
+
+// DELETE USER
+export const deleteUser = async (id) => {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to delete user");
+    }
+
+    return response.json();
+};
+
+// UPDATE USER
+export const updateUser = async (id, formData) => {
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "PUT",
+        body: formData
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to update user");
+    }
+
+    return response.json();
+};

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Colour Changing Webpage</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 150px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Colour Changing Webpage</h1>
+    <p>Click the button to change the colour only once.</p>
+
+    <button onclick="changeColor()">Change Colour</button>
+
+    <script>
+        let changed = false;
+
+        function changeColor() {
+            if (changed == false) {
+                document.body.style.backgroundColor = "lightpink";
+                document.querySelector("button").style.backgroundColor = "red";
+                changed = true;
+            }
+        }
+    </script>
+
+</body>
+</html>

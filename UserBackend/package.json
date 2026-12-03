@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "bcrypt": "^6.0.0"
+  }
+}
